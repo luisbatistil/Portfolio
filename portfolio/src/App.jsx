@@ -73,6 +73,10 @@ function Icon({ name, className = '' }) {
   const paths = {
     sun: <><circle cx="12" cy="12" r="3.3" /><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" /></>,
     moon: <path d="M20.6 15.8A8.8 8.8 0 0 1 8.2 3.4 8.8 8.8 0 1 0 20.6 15.8Z" />,
+    home: <path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1Z" />,
+    user: <><circle cx="12" cy="8" r="3.2" /><path d="M5 21v-1.3a5.8 5.8 0 0 1 5.8-5.7h2.4a5.8 5.8 0 0 1 5.8 5.7V21Z" /></>,
+    grid: <><rect x="4" y="4" width="6" height="6" rx="1" /><rect x="14" y="4" width="6" height="6" rx="1" /><rect x="4" y="14" width="6" height="6" rx="1" /><rect x="14" y="14" width="6" height="6" rx="1" /></>,
+    send: <path d="m22 2-7 20-4-9-9-4Z M11 13l5-5" />,
   }
   return <svg {...common}>{paths[name]}</svg>
 }
@@ -122,10 +126,10 @@ function App() {
       <section className="hero-section" id="home">
         <header className="top-nav" aria-label="Primary navigation">
           <nav>
-            <a className="active" href="#home">Home</a>
-            <a href="#experience">Experience</a>
-            <a href="#procedure">Procedure</a>
-            <a href="#awards">Awards</a>
+            <a className="active" href="#home"><Icon name="home" className="nav-icon" /><span>Home</span></a>
+            <a href="#experience"><Icon name="user" className="nav-icon" /><span>Experience</span></a>
+            <a href="#procedure"><Icon name="grid" className="nav-icon" /><span>Procedure</span></a>
+            <a href="#awards"><Icon name="send" className="nav-icon" /><span>Awards</span></a>
           </nav>
           <button className="theme-toggle" onClick={() => setDark(!dark)} aria-label="Toggle color theme">
             <Icon name={dark ? 'sun' : 'moon'} />
