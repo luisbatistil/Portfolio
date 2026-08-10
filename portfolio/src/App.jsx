@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import lightPortrait from './assets/HeroProfile_Lightmode.png'
 import darkPortrait from './assets/HeroProfile_DarkMode.jpg'
 import LogoLoop from './components/LogoLoop'
@@ -68,6 +68,13 @@ const procedures = [
   'Development',
 ]
 
+const navItems = [
+  { id: 'home', label: 'Home', icon: 'home' },
+  { id: 'experience', label: 'Experience', icon: 'user' },
+  { id: 'procedure', label: 'Procedure', icon: 'grid' },
+  { id: 'awards', label: 'Awards', icon: 'send' },
+]
+
 function Icon({ name, className = '' }) {
   const common = { className: `icon ${className}`, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: '1.8', strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': true }
   const paths = {
@@ -108,6 +115,10 @@ function ProcedureCard({ title, index }) {
 
 function App() {
   const [dark, setDark] = useState(false)
+  const [activeSection, setActiveSection] = useState('home')
+  const navRef = useRef(null)
+  const linkRefs = useRef({})
+  const [indicatorLeft, setIndicatorLeft] = useState(0)
 
   useEffect(() => {
     document.documentElement.classList.toggle('dark', dark)
@@ -120,16 +131,42 @@ function App() {
     }
   }, [])
 
+  useEffect(() => {
+    const sections = navItems.map(({ id }) => document.getElementById(id)).filter(Boolean)
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries.filter((entry) => entry.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0]
+        if (visible) setActiveSection(visible.target.id)
+      },
+      { rootMargin: '-35% 0px -50% 0px', threshold: [0.05, 0.3, 0.6] },
+    )
+    sections.forEach((section) => observer.observe(section))
+    return () => observer.disconnect()
+  }, [])
+
+  useLayoutEffect(() => {
+    const updateIndicator = () => {
+      const link = linkRefs.current[activeSection]
+      if (link) setIndicatorLeft(link.offsetLeft + 3)
+    }
+    updateIndicator()
+    window.addEventListener('resize', updateIndicator)
+    return () => window.removeEventListener('resize', updateIndicator)
+  }, [activeSection])
+
   return (
     <main className="site-shell">
       <div className="initial-reveal" aria-hidden="true" />
       <section className="hero-section" id="home">
         <header className="top-nav" aria-label="Primary navigation">
-          <nav>
-            <a className="active" href="#home"><Icon name="home" className="nav-icon" /><span>Home</span></a>
-            <a href="#experience"><Icon name="user" className="nav-icon" /><span>Experience</span></a>
-            <a href="#procedure"><Icon name="grid" className="nav-icon" /><span>Procedure</span></a>
-            <a href="#awards"><Icon name="send" className="nav-icon" /><span>Awards</span></a>
+          <nav ref={navRef}>
+            <span className="nav-indicator" style={{ transform: `translateX(${indicatorLeft}px)` }} aria-hidden="true" />
+            {navItems.map(({ id, label, icon }) => (
+              <a key={id} ref={(element) => { linkRefs.current[id] = element }} className={activeSection === id ? 'active' : ''} href={`#${id}`} onClick={() => setActiveSection(id)}>
+                <Icon name={icon} className="nav-icon" />
+                <span className="nav-label"><span>{label}</span><span aria-hidden="true">{label}</span></span>
+              </a>
+            ))}
           </nav>
           <button className="theme-toggle" onClick={() => setDark(!dark)} aria-label="Toggle color theme">
             <Icon name={dark ? 'sun' : 'moon'} />
