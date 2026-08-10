@@ -1,0 +1,32 @@
+.electric-border {
+  position: relative;
+  padding: 3px;
+  overflow: hidden;
+  border-radius: 15px;
+  isolation: isolate;
+  background: linear-gradient(110deg, var(--electric-color) 0%, #c4b5fd 14%, transparent 28%, transparent 48%, #c4b5fd 62%, var(--electric-color) 76%, transparent 92%);
+  background-size: 300% 100%;
+  box-shadow: 0 0 10px color-mix(in srgb, var(--electric-color) 60%, transparent), 0 0 22px color-mix(in srgb, var(--electric-color) 25%, transparent);
+  animation: electric-border-flow 7s linear infinite;
+}
+
+.electric-border::before {
+  display: none;
+}
+
+.electric-border::after {
+  position: absolute;
+  z-index: 1;
+  inset: 3px;
+  content: '';
+  border-radius: inherit;
+  background: #fff;
+}
+
+.dark .electric-border::after { background: #151515; }
+.electric-border > * { position: relative; z-index: 2; }
+.electric-border .experience-card, .electric-border .procedure-card { border: 0; }
+.electric-card { border-radius: 7px; }
+.electric-card .experience-card { border-radius: 6px; }
+@keyframes electric-border-flow { to { background-position: -300% 0; } }
+@media (prefers-reduced-motion: reduce) { .electric-border { animation: none; } }

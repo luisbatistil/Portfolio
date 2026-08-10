@@ -3,6 +3,8 @@ import lightPortrait from './assets/HeroProfile_Lightmode.png'
 import darkPortrait from './assets/HeroProfile_DarkMode.jpg'
 import ShinyText from './components/ShinyText'
 import LogoLoop from './components/LogoLoop'
+import SplitText from './components/SplitText'
+import ElectricBorder from './components/ElectricBorder'
 import { SiAndroidstudio, SiApache, SiApachenetbeanside, SiC, SiCplusplus, SiCss, SiFigma, SiGit, SiGithub, SiHtml5, SiJavascript, SiMysql, SiNotion, SiOpenjdk, SiPhp, SiReact, SiShadcnui, SiTailwindcss, SiVercel } from 'react-icons/si'
 import { VscVscode } from 'react-icons/vsc'
 import './App.css'
@@ -77,24 +79,28 @@ function Icon({ name, className = '' }) {
 }
 
 function ExperienceCard({ experience }) {
-  return <article className="experience-card">
-    <span className="paper-plane" aria-hidden="true">➤</span>
-    <div className="experience-role">
-      <h3>{experience.title}</h3>
-      <p>{experience.company}</p>
-    </div>
-    <time>{experience.period}</time>
-  </article>
+  return <ElectricBorder className="electric-card">
+    <article className="experience-card">
+      <span className="paper-plane" aria-hidden="true">➤</span>
+      <div className="experience-role">
+        <h3>{experience.title}</h3>
+        <p>{experience.company}</p>
+      </div>
+      <time>{experience.period}</time>
+    </article>
+  </ElectricBorder>
 }
 
 function ProcedureCard({ title, index }) {
-  return <article className={`procedure-card procedure-${index + 1}`}>
-    <span className="procedure-icon" aria-hidden="true">↪</span>
-    <div>
-      <h3>{index + 1}. {title.toLowerCase()}</h3>
-      <p>AIUWHDIQWMAKWJDBHUAWINDKJW WJHDUYIAWNDKLKA WJHBUIDUAWQWJHLD AWDAWDAWDAWDAWJBDNAAWDAWDAWDAWDAWDAWDAWDAWDAWDA</p>
-    </div>
-  </article>
+  return <ElectricBorder>
+    <article className={`procedure-card procedure-${index + 1}`}>
+      <span className="procedure-icon" aria-hidden="true">↪</span>
+      <div>
+        <h3>{index + 1}. {title.toLowerCase()}</h3>
+        <p>AIUWHDIQWMAKWJDBHUAWINDKJW WJHDUYIAWNDKLKA WJHBUIDUAWQWJHLD AWDAWDAWDAWDAWJBDNAAWDAWDAWDAWDAWDAWDAWDAWDAWDA</p>
+      </div>
+    </article>
+  </ElectricBorder>
 }
 
 function App() {
@@ -103,6 +109,13 @@ function App() {
   useEffect(() => {
     document.documentElement.classList.toggle('dark', dark)
   }, [dark])
+
+  useEffect(() => {
+    if (window.matchMedia('(max-width: 700px)').matches) {
+      window.history.scrollRestoration = 'manual'
+      window.scrollTo(0, 0)
+    }
+  }, [])
 
   return (
     <main className="site-shell">
@@ -139,9 +152,9 @@ function App() {
 
       <section className="experience-section" id="experience">
         <div className="experience-heading">
-          <p className="eyebrow"><span aria-hidden="true">⌁</span> <ShinyText>Project History</ShinyText></p>
-          <h2>Experience</h2>
-          <p className="experience-intro">A timeline highlighting the key milestones, experiences, and progress throughout my project journey.</p>
+          <p className="eyebrow"><span aria-hidden="true">⌁</span> <SplitText text="Project History" tag="span" splitType="words" delay={90} duration={.65} textAlign="left" /></p>
+          <SplitText text="Experience" tag="h2" splitType="chars" delay={38} duration={.7} textAlign="left" />
+          <SplitText text="A timeline highlighting the key milestones, experiences, and progress throughout my project journey." tag="p" className="experience-intro" splitType="words" delay={52} duration={.55} textAlign="left" />
         </div>
 
         <div className="experience-list">
@@ -153,9 +166,9 @@ function App() {
       <section className="work-section">
         <div className="procedure-area" id="procedure">
           <div className="section-title">
-            <p className="eyebrow"><span aria-hidden="true">◇</span> <ShinyText>Procedure and steps</ShinyText></p>
-            <h2>Procedures</h2>
-            <p>The workflows that I follows</p>
+            <p className="eyebrow"><span aria-hidden="true">◇</span> <SplitText text="Procedure and steps" tag="span" splitType="words" delay={80} duration={.65} textAlign="left" /></p>
+            <SplitText text="Procedures" tag="h2" splitType="chars" delay={38} duration={.7} textAlign="left" />
+            <SplitText text="The workflows that I follows" tag="p" splitType="words" delay={62} duration={.55} textAlign="left" />
           </div>
           <div className="procedure-list">
             {procedures.map((procedure, index) => <ProcedureCard key={procedure} title={procedure} index={index} />)}
@@ -164,8 +177,8 @@ function App() {
 
         <div className="awards-area" id="awards">
           <div className="awards-heading">
-            <p className="eyebrow"><span aria-hidden="true">◇</span> <ShinyText>Awards</ShinyText></p>
-            <h2>Awards &amp;<br className="desktop-award-break" /> Certificates</h2>
+            <p className="eyebrow"><span aria-hidden="true">◇</span> <SplitText text="Awards" tag="span" splitType="words" delay={90} duration={.65} textAlign="left" /></p>
+            <h2><SplitText text="Awards &" tag="span" splitType="chars" delay={38} duration={.7} textAlign="left" /><br className="desktop-award-break" /> <SplitText text="Certificates" tag="span" splitType="chars" delay={38} duration={.7} textAlign="left" /></h2>
           </div>
           <div className="awards-list">
             {experiences.slice(0, 3).map((experience, index) => <ExperienceCard key={index} experience={experience} />)}
