@@ -119,6 +119,7 @@ function App() {
 
   return (
     <main className="site-shell">
+      <div className="initial-reveal" aria-hidden="true" />
       <section className="hero-section" id="home">
         <header className="top-nav" aria-label="Primary navigation">
           <nav>
