@@ -16,6 +16,12 @@ const experiences = [
   { title: 'Full Stack Web Developer', company: 'DLSU-WEBDEV', period: 'Aug 2026 — Present' },
 ]
 
+const procedures = [
+  'Initiation',
+  'Planning',
+  'Development',
+]
+
 function Icon({ name, className = '' }) {
   const common = { className: `icon ${className}`, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: '1.8', strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': true }
   const paths = {
@@ -38,6 +44,16 @@ function ExperienceCard({ experience }) {
       <p>{experience.company}</p>
     </div>
     <time>{experience.period}</time>
+  </article>
+}
+
+function ProcedureCard({ title, index }) {
+  return <article className={`procedure-card procedure-${index + 1}`}>
+    <span className="procedure-icon" aria-hidden="true">↪</span>
+    <div>
+      <h3>{index + 1}. {title.toLowerCase()}</h3>
+      <p>AIUWHDIQWMAKWJDBHUAWINDKJW WJHDUYIAWNDKLKA WJHBUIDUAWQWJHLD AWDAWDAWDAWDAWJBDNAAWDAWDAWDAWDAWDAWDAWDAWDAWDA</p>
+    </div>
   </article>
 }
 
@@ -91,6 +107,29 @@ function App() {
         <div className="experience-list">
           {experiences.map((experience, index) => <ExperienceCard key={index} experience={experience} />)}
           <button className="show-more" type="button">Show more</button>
+        </div>
+      </section>
+
+      <section className="work-section">
+        <div className="procedure-area" id="procedure">
+          <div className="section-title">
+            <p className="eyebrow"><span aria-hidden="true">◇</span> Procedure and steps</p>
+            <h2>Procedures</h2>
+            <p>The workflows that I follows</p>
+          </div>
+          <div className="procedure-list">
+            {procedures.map((procedure, index) => <ProcedureCard key={procedure} title={procedure} index={index} />)}
+          </div>
+        </div>
+
+        <div className="awards-area" id="awards">
+          <div className="awards-heading">
+            <p className="eyebrow"><span aria-hidden="true">◇</span> Awards</p>
+            <h2>Awards &amp;<br className="desktop-award-break" /> Certificates</h2>
+          </div>
+          <div className="awards-list">
+            {experiences.slice(0, 3).map((experience, index) => <ExperienceCard key={index} experience={experience} />)}
+          </div>
         </div>
       </section>
     </main>

@@ -101,6 +101,28 @@
 .show-more { align-self: center; margin-top: 31px; padding: 4px 8px; color: #211e23; border: 0; background: transparent; font: inherit; font-size: 9px; font-weight: 700; text-transform: uppercase; cursor: pointer; }
 .dark .show-more { color: #f6f3f7; }
 
+.work-section { min-height: 100svh; max-width: 1440px; margin: 0 auto; padding: 92px 9.1% 104px; background: #fff; }
+.dark .work-section { background: #151515; }
+.procedure-area { min-height: 49%; }
+.section-title .eyebrow { margin-bottom: 7px; }
+.section-title h2 { margin: 0; font-size: clamp(38px, 3.4vw, 51px); font-weight: 800; line-height: .93; letter-spacing: -.05em; text-transform: uppercase; }
+.section-title > p:last-child { margin: 5px 0 0; color: #59545b; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
+.dark .section-title > p:last-child { color: #b9b2bb; }
+.procedure-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 47px; }
+.procedure-card { min-height: 156px; padding: 17px 17px 14px; display: flex; align-items: flex-start; gap: 14px; border: 1px solid #edeaee; border-radius: 15px; }
+.dark .procedure-card { border-color: #292929; }
+.procedure-icon { display: grid; flex: 0 0 27px; place-items: center; width: 27px; height: 27px; color: #17151a; border-radius: 50%; background: #e440e5; font-size: 16px; font-weight: 700; }
+.procedure-card h3 { margin: 17px 0 8px; color: #242126; font-size: 12px; font-weight: 400; line-height: 1; text-transform: lowercase; }
+.procedure-card p { max-width: 120px; margin: 0; color: #5f5a61; font-size: 7px; line-height: 1.06; letter-spacing: .025em; text-transform: uppercase; }
+.dark .procedure-card h3 { color: #f5f3f6; }
+.dark .procedure-card p { color: #aaa4ac; }
+.awards-area { margin-top: 70px; display: grid; grid-template-columns: minmax(250px, .85fr) minmax(410px, 1.15fr); align-items: center; column-gap: clamp(55px, 10vw, 180px); }
+.awards-heading h2 { margin: 0; font-size: clamp(34px, 3.2vw, 49px); font-weight: 700; line-height: 1.02; letter-spacing: -.04em; }
+.awards-list .experience-card { min-height: 67px; grid-template-columns: 35px 1fr auto; gap: 13px; padding: 9px 19px; }
+.awards-list .paper-plane { width: 29px; height: 29px; font-size: 16px; }
+.awards-list .experience-role h3 { margin-bottom: 5px; font-size: 8px; }
+.awards-list .experience-role p, .awards-list .experience-card time { font-size: 6px; }
+
 @media (max-width: 700px) {
   .hero-section { min-height: calc(100svh - 72px); padding: 92px 25px 42px; }
   .top-nav { top: 17px; gap: 10px; padding-left: 16px; }
@@ -127,4 +149,25 @@
   .experience-role h3 { margin-bottom: 3px; font-size: 6px; }
   .experience-role p, .experience-card time { font-size: 5px; }
   .show-more { margin-top: 16px; font-size: 6px; }
+  .work-section { min-height: auto; padding: 27px 0 0; }
+  .procedure-area { padding: 0 34px; }
+  .section-title .eyebrow { margin-bottom: 13px; font-size: 16px; }
+  .section-title h2 { font-size: 39px; line-height: .95; }
+  .section-title > p:last-child { max-width: 200px; margin-top: 14px; font-size: 13px; line-height: 1.08; }
+  .procedure-list { display: block; margin-top: 15px; }
+  .procedure-card { display: none; }
+  .procedure-card:first-child { min-height: 155px; display: flex; padding: 15px 20px; gap: 14px; border-radius: 25px; }
+  .procedure-icon { flex-basis: 25px; width: 25px; height: 25px; font-size: 15px; }
+  .procedure-card h3 { margin-top: 30px; font-size: 15px; }
+  .procedure-card p { max-width: 185px; font-size: 8px; line-height: 1.15; }
+  .awards-area { margin-top: 45px; display: block; }
+  .awards-heading { padding: 0 34px; }
+  .awards-heading .eyebrow { margin-bottom: 10px; font-size: 16px; }
+  .awards-heading h2 { font-size: 22px; line-height: 1; }
+  .desktop-award-break { display: none; }
+  .awards-list { margin-top: 26px; }
+  .awards-list .experience-card { min-height: 66px; grid-template-columns: 43px 1fr auto; gap: 10px; padding: 8px 18px; border-left: 0; border-right: 0; }
+  .awards-list .paper-plane { width: 36px; height: 36px; font-size: 20px; }
+  .awards-list .experience-role h3 { margin-bottom: 5px; font-size: 9px; }
+  .awards-list .experience-role p, .awards-list .experience-card time { font-size: 7px; }
 }
