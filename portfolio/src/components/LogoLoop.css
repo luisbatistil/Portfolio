@@ -3,6 +3,7 @@
 .logo-loop__group { display: flex; align-items: center; gap: 18px; padding-right: 18px; }
 .logo-loop__item { display: inline-flex; align-items: center; gap: 8px; min-width: max-content; padding: 10px 14px; color: #353139; border: 1px solid #ece8ec; border-radius: 999px; background: #fff; font-size: 9px; font-weight: 600; }
 .logo-loop__mark { display: grid; place-items: center; width: 18px; height: 18px; color: #fff; border-radius: 5px; background: var(--logo-color); font-family: Arial, sans-serif; font-size: 8px; font-weight: 800; }
+.logo-loop__mark svg { width: 12px; height: 12px; }
 .dark .logo-loop__item { color: #e9e5ea; border-color: #2c2a2d; background: #1b1a1b; }
 @keyframes logo-loop-scroll { to { transform: translateX(-50%); } }
 @media (prefers-reduced-motion: reduce) { .logo-loop__track { animation: none; } }

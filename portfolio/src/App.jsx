@@ -3,6 +3,8 @@ import lightPortrait from './assets/HeroProfile_Lightmode.png'
 import darkPortrait from './assets/HeroProfile_DarkMode.jpg'
 import ShinyText from './components/ShinyText'
 import LogoLoop from './components/LogoLoop'
+import { SiAndroidstudio, SiApache, SiApachenetbeanside, SiC, SiCplusplus, SiCss, SiFigma, SiGit, SiGithub, SiHtml5, SiJavascript, SiMysql, SiNotion, SiOpenjdk, SiPhp, SiReact, SiShadcnui, SiTailwindcss, SiVercel } from 'react-icons/si'
+import { VscVscode } from 'react-icons/vsc'
 import './App.css'
 
 const techStack = [
@@ -28,6 +30,29 @@ const techStack = [
   { name: 'Apache', mark: 'A', color: '#d22128' },
   { name: 'NetBeans', mark: 'NB', color: '#1b6ac6' },
 ]
+
+const techIcons = {
+  HTML: SiHtml5,
+  CSS: SiCss,
+  JavaScript: SiJavascript,
+  React: SiReact,
+  'Tailwind CSS': SiTailwindcss,
+  GitHub: SiGithub,
+  Git: SiGit,
+  Vercel: SiVercel,
+  Java: SiOpenjdk,
+  C: SiC,
+  'C++': SiCplusplus,
+  'shadcn/ui': SiShadcnui,
+  MySQL: SiMysql,
+  PHP: SiPhp,
+  Figma: SiFigma,
+  Notion: SiNotion,
+  'Android Studio': SiAndroidstudio,
+  'VS Code': VscVscode,
+  Apache: SiApache,
+  NetBeans: SiApachenetbeanside,
+}
 
 const experiences = [
   { title: 'Full Stack Web Developer', company: 'DLSU-WEBDEV', period: 'Aug 2026 — Present' },
@@ -109,7 +134,7 @@ function App() {
       </section>
 
       <section className="skills-rail" aria-label="Technical skills">
-        <LogoLoop items={techStack} />
+        <LogoLoop items={techStack.map((tech) => ({ ...tech, icon: techIcons[tech.name] }))} />
       </section>
 
       <section className="experience-section" id="experience">

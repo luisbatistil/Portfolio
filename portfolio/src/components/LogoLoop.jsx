@@ -11,12 +11,15 @@ export default function LogoLoop({ items, speed = 38, direction = 'left', classN
     })
   }
 
-  const content = items.map((item) => (
-    <div className="logo-loop__item" key={item.name} title={item.name}>
-      <span className="logo-loop__mark" style={{ '--logo-color': item.color }}>{item.mark}</span>
+  const content = items.map((item) => {
+    const Icon = item.icon
+    return <div className="logo-loop__item" key={item.name} title={item.name}>
+      <span className="logo-loop__mark" style={{ '--logo-color': item.color }}>
+        {Icon ? <Icon aria-hidden="true" /> : item.mark}
+      </span>
       <span>{item.name}</span>
     </div>
-  ))
+  })
 
   return (
     <div className={`logo-loop ${className}`} onPointerEnter={() => setPlaybackRate(.35)} onPointerLeave={() => setPlaybackRate(1)} style={{ '--loop-duration': `${speed}s`, '--loop-direction': direction === 'right' ? 'reverse' : 'normal' }}>
