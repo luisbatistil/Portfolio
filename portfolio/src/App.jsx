@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { flushSync } from 'react-dom'
 import lightPortrait from './assets/HeroProfile_Lightmode.png'
 import darkPortrait from './assets/HeroProfile_DarkMode.jpg'
 import LogoLoop from './components/LogoLoop'
@@ -123,11 +124,28 @@ function App() {
   const navRef = useRef(null)
   const linkRefs = useRef({})
   const procedureTrackRef = useRef(null)
+  const themeButtonRef = useRef(null)
   const [indicatorLeft, setIndicatorLeft] = useState(0)
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     document.documentElement.classList.toggle('dark', dark)
   }, [dark])
+
+  const toggleTheme = () => {
+    const button = themeButtonRef.current
+    const nextTheme = !dark
+    if (!document.startViewTransition || !button) {
+      setDark(nextTheme)
+      return
+    }
+
+    const { left, top, width, height } = button.getBoundingClientRect()
+    document.documentElement.style.setProperty('--theme-reveal-x', `${left + width / 2}px`)
+    document.documentElement.style.setProperty('--theme-reveal-y', `${top + height / 2}px`)
+    document.documentElement.classList.add('theme-changing')
+    const transition = document.startViewTransition(() => flushSync(() => setDark(nextTheme)))
+    transition.finished.finally(() => document.documentElement.classList.remove('theme-changing'))
+  }
 
   useEffect(() => {
     if (window.matchMedia('(max-width: 700px)').matches) {
@@ -203,7 +221,7 @@ function App() {
               </a>
             ))}
           </nav>
-          <button className="theme-toggle" onClick={() => setDark(!dark)} aria-label="Toggle color theme">
+          <button ref={themeButtonRef} className="theme-toggle" onClick={toggleTheme} aria-label="Toggle color theme">
             <Icon name={dark ? 'sun' : 'moon'} />
           </button>
         </header>

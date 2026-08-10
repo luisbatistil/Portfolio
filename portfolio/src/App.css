@@ -28,6 +28,24 @@
 
 .dark .site-shell { background: #151515; color: #f7f6f8; }
 
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: .62s;
+  animation-timing-function: cubic-bezier(.65, 0, .35, 1);
+}
+
+::view-transition-old(root) { animation: none; }
+::view-transition-new(root) {
+  z-index: 9999;
+  animation-name: theme-reveal;
+}
+
+@keyframes theme-reveal {
+  from { clip-path: circle(0 at var(--theme-reveal-x) var(--theme-reveal-y)); filter: blur(14px); }
+  35% { filter: blur(7px); }
+  to { clip-path: circle(150vmax at var(--theme-reveal-x) var(--theme-reveal-y)); filter: blur(0); }
+}
+
 .hero-section {
   min-height: calc(100svh - 92px);
   max-width: 1440px;
@@ -83,6 +101,7 @@
 .portrait-dark { opacity: 0; transform: scale(1.035); }
 .dark .portrait-light { opacity: 0; transform: scale(.97); }
 .dark .portrait-dark { opacity: 1; transform: scale(1); }
+.theme-changing .portrait { transition: none !important; }
 .intro-copy { width: min(530px, 45vw); }
 .intro-copy h1 { margin: 0; font-size: clamp(42px, 4.55vw, 68px); font-weight: 400; line-height: 1.06; letter-spacing: .01em; }
 .intro-copy h1 span { display: block; }
