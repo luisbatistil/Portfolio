@@ -60,14 +60,9 @@
 .intro-copy p { color: #6e6971; font-size: clamp(12px, 1.05vw, 15px); font-weight: 400; line-height: 1.14; letter-spacing: .1em; text-transform: uppercase; }
 .dark .intro-copy p { color: #bbb6bd; }
 
-.skills-rail { display: grid; grid-template-columns: repeat(3, 1fr); max-width: 1440px; margin: 0 auto; border-top: 1px solid #f0ebee; border-bottom: 1px solid #f0ebee; }
+.skills-rail { display: flex; align-items: center; max-width: 1440px; height: 92px; margin: 0 auto; padding: 0 2.4%; overflow: hidden; border-top: 1px solid #f0ebee; border-bottom: 1px solid #f0ebee; background: #fffafa; }
 .dark .skills-rail { border-color: #242424; }
-.skill { height: 91px; display: flex; align-items: center; justify-content: center; gap: 15px; border-right: 1px solid #f0ebee; background: #fffafa; }
-.skill:last-child { border-right: 0; }
-.dark .skill { border-color: #242424; background: #181818; }
-.skill span { min-width: 54px; color: #77717a; font-size: 9px; text-align: right; }
-.dark .skill span { color: #aaa4ac; }
-.skill b { display: grid; place-items: center; width: 18px; height: 18px; color: white; border-radius: 4px; font-family: Arial, sans-serif; font-size: 10px; font-weight: 800; }
+.dark .skills-rail { background: #181818; }
 
 .experience-section {
   min-height: 100svh;
@@ -136,8 +131,10 @@
   .accent-line { margin: 8px auto 20px; width: 85%; }
   .intro-copy p { font-size: 11px; line-height: 1.3; }
   .desktop-break { display: none; }
-  .skill { height: 72px; gap: 7px; }
-  .skill span { min-width: 33px; font-size: 8px; }
+  .skills-rail { height: 72px; padding: 0 10px; }
+  .logo-loop__group { gap: 9px; padding-right: 9px; }
+  .logo-loop__item { gap: 6px; padding: 7px 10px; font-size: 7px; }
+  .logo-loop__mark { width: 14px; height: 14px; border-radius: 4px; font-size: 6px; }
   .experience-section { min-height: auto; padding: 55px 24px 61px; display: block; }
   .eyebrow { margin-bottom: 8px; font-size: 11px; }
   .eyebrow span { font-size: 14px; }

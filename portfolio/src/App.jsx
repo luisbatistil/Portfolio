@@ -1,12 +1,32 @@
 import { useEffect, useState } from 'react'
 import lightPortrait from './assets/HeroProfile_Lightmode.png'
 import darkPortrait from './assets/HeroProfile_DarkMode.jpg'
+import ShinyText from './components/ShinyText'
+import LogoLoop from './components/LogoLoop'
 import './App.css'
 
-const skills = [
-  ['HTML', '5', '#f06529'],
-  ['CSS', '3', '#2496ed'],
-  ['JavaScript', 'JS', '#e9d44d'],
+const techStack = [
+  { name: 'HTML', mark: '5', color: '#f06529' },
+  { name: 'CSS', mark: '3', color: '#1572b6' },
+  { name: 'JavaScript', mark: 'JS', color: '#e5c925' },
+  { name: 'React', mark: '⚛', color: '#149eca' },
+  { name: 'Tailwind CSS', mark: '≈', color: '#38bdf8' },
+  { name: 'GitHub', mark: 'GH', color: '#24292f' },
+  { name: 'Git', mark: 'G', color: '#f05033' },
+  { name: 'Vercel', mark: '▲', color: '#1b1b1b' },
+  { name: 'Java', mark: 'J', color: '#e76f00' },
+  { name: 'C', mark: 'C', color: '#5b70a6' },
+  { name: 'C++', mark: 'C+', color: '#00599c' },
+  { name: 'shadcn/ui', mark: 'S', color: '#232323' },
+  { name: 'React Bits', mark: 'RB', color: '#b134ff' },
+  { name: 'MySQL', mark: 'MY', color: '#00758f' },
+  { name: 'PHP', mark: 'PHP', color: '#777bb4' },
+  { name: 'Figma', mark: 'F', color: '#f24e1e' },
+  { name: 'Notion', mark: 'N', color: '#1f1f1f' },
+  { name: 'Android Studio', mark: 'A', color: '#3ddc84' },
+  { name: 'VS Code', mark: '⌘', color: '#007acc' },
+  { name: 'Apache', mark: 'A', color: '#d22128' },
+  { name: 'NetBeans', mark: 'NB', color: '#1b6ac6' },
 ]
 
 const experiences = [
@@ -29,11 +49,6 @@ function Icon({ name, className = '' }) {
     moon: <path d="M20.6 15.8A8.8 8.8 0 0 1 8.2 3.4 8.8 8.8 0 1 0 20.6 15.8Z" />,
   }
   return <svg {...common}>{paths[name]}</svg>
-}
-
-function Skill({ skill }) {
-  const [label, mark, color] = skill
-  return <div className="skill"><span>{label}</span><b style={{ backgroundColor: color }}>{mark}</b></div>
 }
 
 function ExperienceCard({ experience }) {
@@ -86,7 +101,7 @@ function App() {
           </div>
 
           <div className="intro-copy">
-            <h1>A <em>very gud creative</em><br />developer</h1>
+            <h1>A <ShinyText as="em">very gud creative</ShinyText><br />developer</h1>
             <div className="accent-line" />
             <p>BSIT student passionate about<br className="desktop-break" /> technology, software development, and<br className="desktop-break" /> creating innovative solutions.</p>
           </div>
@@ -94,12 +109,12 @@ function App() {
       </section>
 
       <section className="skills-rail" aria-label="Technical skills">
-        {skills.map((skill, index) => <Skill key={index} skill={skill} />)}
+        <LogoLoop items={techStack} />
       </section>
 
       <section className="experience-section" id="experience">
         <div className="experience-heading">
-          <p className="eyebrow"><span aria-hidden="true">⌁</span> Project History</p>
+          <p className="eyebrow"><span aria-hidden="true">⌁</span> <ShinyText>Project History</ShinyText></p>
           <h2>Experience</h2>
           <p className="experience-intro">A timeline highlighting the key milestones, experiences, and progress throughout my project journey.</p>
         </div>
@@ -113,7 +128,7 @@ function App() {
       <section className="work-section">
         <div className="procedure-area" id="procedure">
           <div className="section-title">
-            <p className="eyebrow"><span aria-hidden="true">◇</span> Procedure and steps</p>
+            <p className="eyebrow"><span aria-hidden="true">◇</span> <ShinyText>Procedure and steps</ShinyText></p>
             <h2>Procedures</h2>
             <p>The workflows that I follows</p>
           </div>
@@ -124,7 +139,7 @@ function App() {
 
         <div className="awards-area" id="awards">
           <div className="awards-heading">
-            <p className="eyebrow"><span aria-hidden="true">◇</span> Awards</p>
+            <p className="eyebrow"><span aria-hidden="true">◇</span> <ShinyText>Awards</ShinyText></p>
             <h2>Awards &amp;<br className="desktop-award-break" /> Certificates</h2>
           </div>
           <div className="awards-list">
