@@ -96,35 +96,35 @@
 .dark .skills-rail { background: #181818; }
 
 .experience-section {
-  min-height: 100svh;
+  min-height: 790px;
   max-width: 1440px;
   margin: 0 auto;
-  padding: 126px 9.1% 110px;
+  padding: 152px 9.1% 126px;
   display: grid;
-  grid-template-columns: minmax(260px, .88fr) minmax(480px, 1.2fr);
+  grid-template-columns: minmax(340px, .82fr) minmax(620px, 1.18fr);
   align-items: center;
-  column-gap: clamp(50px, 9vw, 160px);
+  column-gap: clamp(72px, 10vw, 180px);
   background: #fff;
 }
 .dark .experience-section { background: #151515; }
 .experience-heading { align-self: center; }
-.eyebrow { margin: 0 0 11px; color: #e440e5; font-size: 14px; letter-spacing: .015em; }
+.eyebrow { margin: 0 0 18px; color: #df39e7; font-size: 16px; letter-spacing: .015em; }
 .eyebrow span { font-size: 17px; vertical-align: -1px; }
-.experience-heading h2 { margin: 0 0 16px; font-size: clamp(38px, 3.5vw, 52px); font-weight: 700; line-height: .94; letter-spacing: -.035em; }
-.experience-intro { max-width: 330px; margin: 0; color: #66616a; font-size: 14px; line-height: 1.16; letter-spacing: .075em; text-transform: uppercase; }
+.experience-heading h2 { margin: 0 0 38px; font-size: clamp(54px, 5.25vw, 78px); font-weight: 400; line-height: 1.1; letter-spacing: -.06em; }
+.experience-heading .split-parent { overflow: visible !important; }
+.experience-intro { max-width: 540px; margin: 0; color: #3f3c43; font-size: clamp(17px, 1.5vw, 23px); line-height: 1.35; letter-spacing: -.025em; text-transform: none; }
 .dark .experience-intro { color: #c1bbc4; }
-.experience-list { display: flex; flex-direction: column; align-self: center; }
-.experience-card { min-height: 88px; display: grid; grid-template-columns: 54px 1fr auto; align-items: center; gap: 16px; padding: 13px 27px; border: 1px solid #efedef; border-bottom: 0; background: #fff; }
-.experience-card:nth-last-of-type(1) { border-bottom: 1px solid #efedef; }
-.dark .experience-card { border-color: #252525; background: #151515; }
-.paper-plane { display: grid; place-items: center; width: 37px; height: 37px; color: #b134ff; border: 1px solid #f0a6ff; border-radius: 50%; background: #fff; font-size: 21px; line-height: 1; transform: rotate(-37deg); }
-.dark .paper-plane { background: #fff; }
-.experience-role h3 { margin: 0 0 7px; color: #201e22; font-size: 11px; font-weight: 700; line-height: 1; text-transform: uppercase; }
-.experience-role p, .experience-card time { margin: 0; color: #77717a; font-size: 8px; line-height: 1; letter-spacing: .035em; text-transform: uppercase; }
-.experience-card time { color: #29262c; font-weight: 700; white-space: nowrap; }
+.experience-list { display: flex; flex-direction: column; align-self: center; border-top: 1px solid #dfdfe3; }
+.experience-card { min-height: 120px; display: grid; grid-template-columns: 64px 1fr auto; align-items: center; gap: 24px; padding: 20px 0; border-bottom: 1px solid #dfdfe3; background: transparent; }
+.dark .experience-list, .dark .experience-card { border-color: #2b2b2e; background: transparent; }
+.paper-plane { display: grid; place-items: center; width: 64px; height: 64px; color: #df39e7; border: 1px solid #dfc9eb; border-radius: 50%; background: #f6eefb; font-size: 26px; line-height: 1; transform: rotate(-37deg); }
+.dark .paper-plane { color: #df39e7; border-color: #4e3553; background: #251a29; }
+.experience-role h3 { margin: 0 0 9px; color: #201e22; font-size: clamp(19px, 1.65vw, 25px); font-weight: 500; line-height: 1; letter-spacing: -.035em; text-transform: none; }
+.experience-role p, .experience-card time { margin: 0; color: #4f4b53; font-size: clamp(15px, 1.3vw, 20px); line-height: 1.1; letter-spacing: -.025em; text-transform: none; }
+.experience-card time { color: #29262c; font-weight: 400; white-space: nowrap; }
 .dark .experience-role h3, .dark .experience-card time { color: #f6f3f7; }
 .dark .experience-role p { color: #aaa3ab; }
-.show-more { align-self: center; margin-top: 31px; padding: 4px 8px; color: #211e23; border: 0; background: transparent; font: inherit; font-size: 9px; font-weight: 700; text-transform: uppercase; cursor: pointer; }
+.show-more { align-self: center; margin-top: 39px; padding: 4px 8px; color: #211e23; border: 0; background: transparent; font: inherit; font-size: 18px; font-weight: 400; text-transform: none; cursor: pointer; }
 .dark .show-more { color: #f6f3f7; }
 
 .work-section { min-height: 100svh; max-width: 1440px; margin: 0 auto; padding: 138px 9.1% 132px; background: #fff; }
@@ -141,19 +141,22 @@
 .procedure-card > div { min-width: 0; }
 .dark .procedure-card { border-color: #292929; }
 .procedure-icon { display: grid; flex: 0 0 76px; place-items: center; width: 76px; height: 76px; color: #17151a; border: 1px solid #32303a; border-radius: 50%; background: #f1d9ff; font-size: 28px; font-weight: 700; }
-.dark .procedure-icon { color: #a7ff50; border-color: #2d2b35; background: #1d1b24; }
+.dark .procedure-icon { color: #df39e7; border-color: #4b254f; background: #241927; }
 .procedure-card h3 { margin: 34px 0 18px; color: #242126; font-size: clamp(20px, 1.8vw, 28px); font-weight: 500; line-height: 1; text-transform: none; }
 .procedure-card p { max-width: 340px; margin: 0; overflow-wrap: anywhere; color: #5f5a61; font-size: clamp(13px, 1.18vw, 18px); line-height: 1.45; letter-spacing: -.015em; text-transform: none; }
 .experience-heading > h2.split-parent, .section-title > h2.split-parent, .awards-heading > h2.split-parent { display: block !important; }
 .experience-heading > p.split-parent, .section-title > p.split-parent { display: block !important; }
 .dark .procedure-card h3 { color: #f5f3f6; }
 .dark .procedure-card p { color: #aaa4ac; }
-.awards-area { margin-top: 70px; display: grid; grid-template-columns: minmax(250px, .85fr) minmax(410px, 1.15fr); align-items: center; column-gap: clamp(55px, 10vw, 180px); }
-.awards-heading h2 { margin: 0; font-size: clamp(34px, 3.2vw, 49px); font-weight: 700; line-height: 1.02; letter-spacing: -.04em; }
-.awards-list .experience-card { min-height: 67px; grid-template-columns: 35px 1fr auto; gap: 13px; padding: 9px 19px; }
-.awards-list .paper-plane { width: 29px; height: 29px; font-size: 16px; }
-.awards-list .experience-role h3 { margin-bottom: 5px; font-size: 8px; }
-.awards-list .experience-role p, .awards-list .experience-card time { font-size: 6px; }
+.awards-area { margin-top: 155px; display: grid; grid-template-columns: minmax(300px, .86fr) minmax(530px, 1.14fr); align-items: start; column-gap: clamp(70px, 11vw, 185px); }
+.awards-heading .eyebrow { margin-bottom: 28px; color: #df39e7; font-size: 15px; }
+.awards-heading h2 { margin: 0; font-size: clamp(54px, 5.4vw, 80px); font-weight: 400; line-height: 1.1; letter-spacing: -.06em; }
+.awards-list { padding-top: 38px; }
+.award-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 30px; min-height: 88px; border-bottom: 1px solid #dfdfe3; }
+.dark .award-row { border-color: #2b2b2e; }
+.award-row h3, .award-row time { margin: 0; color: #121114; font-size: clamp(17px, 1.55vw, 23px); font-weight: 500; line-height: 1.15; letter-spacing: -.035em; }
+.award-row time { font-size: clamp(14px, 1.2vw, 18px); font-weight: 400; text-transform: uppercase; white-space: nowrap; }
+.dark .award-row h3, .dark .award-row time { color: #f5f3f6; }
 
 @media (max-width: 700px) {
   .site-shell { padding-bottom: 92px; }
@@ -211,14 +214,13 @@
   .procedure-icon { flex-basis: 25px; width: 25px; height: 25px; font-size: 15px; }
   .procedure-card h3 { margin-top: 30px; font-size: 15px; }
   .procedure-card p { max-width: 185px; font-size: 8px; line-height: 1.15; }
-  .awards-area { margin-top: 45px; display: block; }
+  .awards-area { margin-top: 72px; display: block; }
   .awards-heading { padding: 0 34px; }
   .awards-heading .eyebrow { margin-bottom: 10px; font-size: 16px; }
-  .awards-heading h2 { font-size: 22px; line-height: 1; }
+  .awards-heading h2 { font-size: 42px; line-height: 1.03; }
   .desktop-award-break { display: none; }
-  .awards-list { margin-top: 26px; }
-  .awards-list .experience-card { min-height: 66px; grid-template-columns: 43px 1fr auto; gap: 10px; padding: 8px 18px; border-left: 0; border-right: 0; }
-  .awards-list .paper-plane { width: 36px; height: 36px; font-size: 20px; }
-  .awards-list .experience-role h3 { margin-bottom: 5px; font-size: 9px; }
-  .awards-list .experience-role p, .awards-list .experience-card time { font-size: 7px; }
+  .awards-list { margin-top: 26px; padding-top: 0; }
+  .award-row { min-height: 72px; gap: 14px; padding: 0 20px; }
+  .award-row h3 { font-size: 15px; }
+  .award-row time { font-size: 10px; }
 }

@@ -3,7 +3,6 @@ import lightPortrait from './assets/HeroProfile_Lightmode.png'
 import darkPortrait from './assets/HeroProfile_DarkMode.jpg'
 import LogoLoop from './components/LogoLoop'
 import SplitText from './components/SplitText'
-import ElectricBorder from './components/ElectricBorder'
 import { SiAndroidstudio, SiApache, SiApachenetbeanside, SiC, SiCplusplus, SiCss, SiFigma, SiGit, SiGithub, SiHtml5, SiJavascript, SiMysql, SiNotion, SiOpenjdk, SiPhp, SiReact, SiShadcnui, SiTailwindcss, SiVercel } from 'react-icons/si'
 import { VscVscode } from 'react-icons/vsc'
 import './App.css'
@@ -62,6 +61,13 @@ const experiences = [
   { title: 'Full Stack Web Developer', company: 'DLSU-WEBDEV', period: 'Aug 2026 — Present' },
 ]
 
+const awards = [
+  { title: 'Star Performer of the Year', date: 'May 2021' },
+  { title: 'Best Beginner Hack', date: 'Apr 2021' },
+  { title: 'Sketch Webpage Contest Winner', date: 'Nov 2020' },
+  { title: 'Best Space App Winner', date: 'Sep 2021' },
+]
+
 const procedures = [
   { title: 'Discovery', description: 'We get clear on your goals, audience, and what will make the project successful.' },
   { title: 'Wireframe', description: 'The structure takes shape first, turning ideas into a simple and thoughtful user flow.' },
@@ -91,8 +97,7 @@ function Icon({ name, className = '' }) {
 }
 
 function ExperienceCard({ experience }) {
-  return <ElectricBorder className="electric-card">
-    <article className="experience-card">
+  return <article className="experience-card">
       <span className="paper-plane" aria-hidden="true">➤</span>
       <div className="experience-role">
         <h3>{experience.title}</h3>
@@ -100,7 +105,6 @@ function ExperienceCard({ experience }) {
       </div>
       <time>{experience.period}</time>
     </article>
-  </ElectricBorder>
 }
 
 function ProcedureCard({ procedure, index }) {
@@ -258,7 +262,12 @@ function App() {
             <h2><SplitText text="Awards &" tag="span" splitType="chars" delay={38} duration={.7} textAlign="left" /><br className="desktop-award-break" /> <SplitText text="Certificates" tag="span" splitType="chars" delay={38} duration={.7} textAlign="left" /></h2>
           </div>
           <div className="awards-list">
-            {experiences.slice(0, 3).map((experience, index) => <ExperienceCard key={index} experience={experience} />)}
+            {awards.map((award) => (
+              <article className="award-row" key={award.title}>
+                <h3>{award.title}</h3>
+                <time>{award.date}</time>
+              </article>
+            ))}
           </div>
         </div>
       </section>
