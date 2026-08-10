@@ -63,9 +63,11 @@ const experiences = [
 ]
 
 const procedures = [
-  'Initiation',
-  'Planning',
-  'Development',
+  { title: 'Discovery', description: 'We get clear on your goals, audience, and what will make the project successful.' },
+  { title: 'Wireframe', description: 'The structure takes shape first, turning ideas into a simple and thoughtful user flow.' },
+  { title: 'Design', description: 'Visual direction, interface details, and personality come together to bring it to life.' },
+  { title: 'Development', description: 'The final design becomes a fast, functional, and responsive digital experience.' },
+  { title: 'Quality Assurance', description: 'Every screen is tested for performance, accessibility, and a polished final delivery.' },
 ]
 
 const navItems = [
@@ -101,16 +103,14 @@ function ExperienceCard({ experience }) {
   </ElectricBorder>
 }
 
-function ProcedureCard({ title, index }) {
-  return <ElectricBorder>
-    <article className={`procedure-card procedure-${index + 1}`}>
+function ProcedureCard({ procedure, index }) {
+  return <article className={`procedure-card procedure-${index + 1}`}>
       <span className="procedure-icon" aria-hidden="true">↪</span>
       <div>
-        <h3>{index + 1}. {title.toLowerCase()}</h3>
-        <p>AIUWHDIQWMAKWJDBHUAWINDKJW WJHDUYIAWNDKLKA WJHBUIDUAWQWJHLD AWDAWDAWDAWDAWJBDNAAWDAWDAWDAWDAWDAWDAWDAWDAWDA</p>
+        <h3>{String(index + 1).padStart(2, '0')}. {procedure.title}</h3>
+        <p>{procedure.description}</p>
       </div>
     </article>
-  </ElectricBorder>
 }
 
 function App() {
@@ -118,6 +118,7 @@ function App() {
   const [activeSection, setActiveSection] = useState('home')
   const navRef = useRef(null)
   const linkRefs = useRef({})
+  const procedureTrackRef = useRef(null)
   const [indicatorLeft, setIndicatorLeft] = useState(0)
 
   useEffect(() => {
@@ -153,6 +154,36 @@ function App() {
     window.addEventListener('resize', updateIndicator)
     return () => window.removeEventListener('resize', updateIndicator)
   }, [activeSection])
+
+  useEffect(() => {
+    const track = procedureTrackRef.current
+    const section = document.getElementById('procedure')
+    if (!track || !section) return undefined
+
+    let frameId
+    const updateTrack = () => {
+      frameId = undefined
+      if (window.innerWidth <= 700) {
+        track.style.transform = ''
+        return
+      }
+      const rect = section.getBoundingClientRect()
+      const travel = Math.max(track.scrollWidth - window.innerWidth + 170, 0)
+      const progress = Math.min(1, Math.max(0, (window.innerHeight * .72 - rect.top) / (rect.height + window.innerHeight * .18)))
+      track.style.transform = `translate3d(${-travel * progress}px, 0, 0)`
+    }
+    const requestUpdate = () => {
+      if (!frameId) frameId = window.requestAnimationFrame(updateTrack)
+    }
+    updateTrack()
+    window.addEventListener('scroll', requestUpdate, { passive: true })
+    window.addEventListener('resize', requestUpdate)
+    return () => {
+      window.cancelAnimationFrame(frameId)
+      window.removeEventListener('scroll', requestUpdate)
+      window.removeEventListener('resize', requestUpdate)
+    }
+  }, [])
 
   return (
     <main className="site-shell">
@@ -214,8 +245,10 @@ function App() {
             <SplitText text="Procedures" tag="h2" splitType="chars" delay={38} duration={.7} textAlign="left" />
             <SplitText text="The workflows that I follows" tag="p" splitType="words" delay={62} duration={.55} textAlign="left" />
           </div>
-          <div className="procedure-list">
-            {procedures.map((procedure, index) => <ProcedureCard key={procedure} title={procedure} index={index} />)}
+          <div className="procedure-viewport">
+            <div className="procedure-list" ref={procedureTrackRef}>
+              {procedures.map((procedure, index) => <ProcedureCard key={procedure.title} procedure={procedure} index={index} />)}
+            </div>
           </div>
         </div>
 

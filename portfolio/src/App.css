@@ -127,20 +127,23 @@
 .show-more { align-self: center; margin-top: 31px; padding: 4px 8px; color: #211e23; border: 0; background: transparent; font: inherit; font-size: 9px; font-weight: 700; text-transform: uppercase; cursor: pointer; }
 .dark .show-more { color: #f6f3f7; }
 
-.work-section { min-height: 100svh; max-width: 1440px; margin: 0 auto; padding: 92px 9.1% 104px; background: #fff; }
+.work-section { min-height: 100svh; max-width: 1440px; margin: 0 auto; padding: 138px 9.1% 132px; background: #fff; }
 .dark .work-section { background: #151515; }
-.procedure-area { min-height: 49%; }
-.section-title .eyebrow { margin-bottom: 7px; }
-.section-title h2 { margin: 0; font-size: clamp(38px, 3.4vw, 51px); font-weight: 800; line-height: .93; letter-spacing: -.05em; text-transform: uppercase; }
-.section-title > p:last-child { margin: 5px 0 0; color: #59545b; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
+.procedure-area { min-height: 640px; }
+.section-title .eyebrow { margin-bottom: 17px; font-size: 15px; }
+.section-title h2 { margin: 0; font-size: clamp(50px, 5vw, 76px); font-weight: 500; line-height: .98; letter-spacing: -.055em; text-transform: none; }
+.section-title > p:last-child { max-width: 900px; margin: 36px 0 0; color: #59545b; font-size: clamp(15px, 1.25vw, 19px); line-height: 1.35; letter-spacing: -.015em; text-transform: none; }
 .dark .section-title > p:last-child { color: #b9b2bb; }
-.procedure-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 47px; }
-.procedure-card { min-width: 0; min-height: 156px; padding: 17px 17px 14px; display: flex; align-items: flex-start; gap: 14px; border: 1px solid #edeaee; border-radius: 15px; }
+.procedure-viewport { margin: 54px -9.1% 0 0; overflow: hidden; }
+.procedure-list { display: flex; width: max-content; gap: 24px; margin: 0; padding: 0 48px 8px 0; will-change: transform; }
+.procedure-card { flex: 0 0 clamp(365px, 30vw, 468px); min-height: 342px; padding: 38px 36px; display: flex; flex-direction: column; align-items: flex-start; gap: 0; border: 1px solid #edeaee; border-radius: 31px; background: rgba(255, 255, 255, .35); }
+.dark .procedure-card { background: rgba(18, 18, 20, .45); }
 .procedure-card > div { min-width: 0; }
 .dark .procedure-card { border-color: #292929; }
-.procedure-icon { display: grid; flex: 0 0 27px; place-items: center; width: 27px; height: 27px; color: #17151a; border-radius: 50%; background: #e440e5; font-size: 16px; font-weight: 700; }
-.procedure-card h3 { margin: 17px 0 8px; color: #242126; font-size: 12px; font-weight: 400; line-height: 1; text-transform: lowercase; }
-.procedure-card p { max-width: 120px; margin: 0; overflow-wrap: anywhere; color: #5f5a61; font-size: 7px; line-height: 1.06; letter-spacing: .025em; text-transform: uppercase; }
+.procedure-icon { display: grid; flex: 0 0 76px; place-items: center; width: 76px; height: 76px; color: #17151a; border: 1px solid #32303a; border-radius: 50%; background: #f1d9ff; font-size: 28px; font-weight: 700; }
+.dark .procedure-icon { color: #a7ff50; border-color: #2d2b35; background: #1d1b24; }
+.procedure-card h3 { margin: 34px 0 18px; color: #242126; font-size: clamp(20px, 1.8vw, 28px); font-weight: 500; line-height: 1; text-transform: none; }
+.procedure-card p { max-width: 340px; margin: 0; overflow-wrap: anywhere; color: #5f5a61; font-size: clamp(13px, 1.18vw, 18px); line-height: 1.45; letter-spacing: -.015em; text-transform: none; }
 .experience-heading > h2.split-parent, .section-title > h2.split-parent, .awards-heading > h2.split-parent { display: block !important; }
 .experience-heading > p.split-parent, .section-title > p.split-parent { display: block !important; }
 .dark .procedure-card h3 { color: #f5f3f6; }
@@ -199,7 +202,8 @@
   .section-title .eyebrow { margin-bottom: 13px; font-size: 16px; }
   .section-title h2 { font-size: 39px; line-height: .95; }
   .section-title > p:last-child { max-width: 200px; margin-top: 14px; font-size: 13px; line-height: 1.08; }
-  .procedure-list { display: block; margin-top: 15px; }
+  .procedure-viewport { margin: 15px 0 0; overflow: visible; }
+  .procedure-list { display: block; width: auto; margin: 0; padding: 0; transform: none !important; }
   .procedure-list > .electric-border { display: none; }
   .procedure-list > .electric-border:first-child { display: block; }
   .procedure-card { display: none; }
