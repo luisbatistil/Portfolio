@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react'
 import lightPortrait from './assets/HeroProfile_Lightmode.png'
 import darkPortrait from './assets/HeroProfile_DarkMode.jpg'
-import ShinyText from './components/ShinyText'
 import LogoLoop from './components/LogoLoop'
 import SplitText from './components/SplitText'
 import ElectricBorder from './components/ElectricBorder'
@@ -140,9 +139,12 @@ function App() {
           </div>
 
           <div className="intro-copy">
-            <h1>A <ShinyText as="em">very gud creative</ShinyText><br />developer</h1>
+            <h1>
+              <span className="heading-accent">I Don't Just Write<br />Code.</span>
+              <span>I Build<br />Solutions.</span>
+            </h1>
             <div className="accent-line" />
-            <p>BSIT student passionate about<br className="desktop-break" /> technology, software development, and<br className="desktop-break" /> creating innovative solutions.</p>
+            <p>I build websites that move businesses forward. I<br className="desktop-break" /> design and develop modern, fast, and conversion-<br className="desktop-break" />focused websites that help brands stand out<br className="desktop-break" /> online.</p>
           </div>
         </div>
       </section>
