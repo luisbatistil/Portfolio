@@ -9,6 +9,13 @@ const skills = [
   ['JavaScript', 'JS', '#e9d44d'],
 ]
 
+const experiences = [
+  { title: 'Full Stack Web Developer', company: 'DLSU-WEBDEV', period: 'Aug 2026 — Present' },
+  { title: 'Full Stack Web Developer', company: 'DLSU-WEBDEV', period: 'Aug 2026 — Present' },
+  { title: 'Full Stack Web Developer', company: 'DLSU-WEBDEV', period: 'Aug 2026 — Present' },
+  { title: 'Full Stack Web Developer', company: 'DLSU-WEBDEV', period: 'Aug 2026 — Present' },
+]
+
 function Icon({ name, className = '' }) {
   const common = { className: `icon ${className}`, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: '1.8', strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': true }
   const paths = {
@@ -21,6 +28,17 @@ function Icon({ name, className = '' }) {
 function Skill({ skill }) {
   const [label, mark, color] = skill
   return <div className="skill"><span>{label}</span><b style={{ backgroundColor: color }}>{mark}</b></div>
+}
+
+function ExperienceCard({ experience }) {
+  return <article className="experience-card">
+    <span className="paper-plane" aria-hidden="true">➤</span>
+    <div className="experience-role">
+      <h3>{experience.title}</h3>
+      <p>{experience.company}</p>
+    </div>
+    <time>{experience.period}</time>
+  </article>
 }
 
 function App() {
@@ -61,6 +79,19 @@ function App() {
 
       <section className="skills-rail" aria-label="Technical skills">
         {skills.map((skill, index) => <Skill key={index} skill={skill} />)}
+      </section>
+
+      <section className="experience-section" id="experience">
+        <div className="experience-heading">
+          <p className="eyebrow"><span aria-hidden="true">⌁</span> Project History</p>
+          <h2>Experience</h2>
+          <p className="experience-intro">A timeline highlighting the key milestones, experiences, and progress throughout my project journey.</p>
+        </div>
+
+        <div className="experience-list">
+          {experiences.map((experience, index) => <ExperienceCard key={index} experience={experience} />)}
+          <button className="show-more" type="button">Show more</button>
+        </div>
       </section>
     </main>
   )
