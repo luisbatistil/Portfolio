@@ -48,7 +48,11 @@
 
 .hero-content { display: flex; align-items: center; justify-content: center; gap: clamp(38px, 4.3vw, 78px); margin-top: 52px; }
 .portrait-wrap { flex: 0 0 clamp(260px, 28vw, 405px); aspect-ratio: 1 / 1.25; overflow: hidden; border-radius: 240px 0 240px 0; background: #c79945; }
-.portrait-wrap img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 35%; filter: sepia(.16) saturate(1.12) contrast(1.02); }
+.portrait { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 35%; filter: sepia(.16) saturate(1.12) contrast(1.02); transition: opacity .45s ease, transform .45s ease; }
+.portrait-wrap { position: relative; }
+.portrait-dark { opacity: 0; transform: scale(1.035); }
+.dark .portrait-light { opacity: 0; transform: scale(.97); }
+.dark .portrait-dark { opacity: 1; transform: scale(1); }
 .intro-copy { width: min(530px, 45vw); }
 .intro-copy h1 { margin: 0; font-size: clamp(42px, 4.55vw, 68px); font-weight: 400; line-height: 1.16; letter-spacing: .025em; }
 .intro-copy em { color: #e440e5; font-style: normal; }

@@ -1,4 +1,6 @@
 import { useEffect, useState } from 'react'
+import lightPortrait from './assets/HeroProfile_Lightmode.png'
+import darkPortrait from './assets/HeroProfile_DarkMode.jpg'
 import './App.css'
 
 const skills = [
@@ -45,7 +47,8 @@ function App() {
 
         <div className="hero-content">
           <div className="portrait-wrap">
-            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=820&q=90" alt="Portrait of the developer" />
+            <img className="portrait portrait-light" src={lightPortrait} alt="Portrait of the developer" />
+            <img className="portrait portrait-dark" src={darkPortrait} alt="Portrait of the developer" />
           </div>
 
           <div className="intro-copy">
