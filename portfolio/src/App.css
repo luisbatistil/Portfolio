@@ -106,7 +106,7 @@
 .intro-copy h1 { margin: 0; font-size: clamp(42px, 4.55vw, 68px); font-weight: 400; line-height: 1.06; letter-spacing: .01em; }
 .intro-copy h1 span { display: block; }
 .intro-copy .heading-accent { margin-bottom: 10px; color: #df39e7; }
-.accent-line { height: 4px; width: 100%; margin: 15px 0 25px; background: #107bff; }
+.accent-line { height: 4px; width: 100%; margin: 15px 0 25px; background: #df39e7; }
 .intro-copy p { color: #6e6971; font-size: clamp(12px, 1.05vw, 15px); font-weight: 400; line-height: 1.14; letter-spacing: .1em; text-transform: uppercase; }
 .dark .intro-copy p { color: #bbb6bd; }
 
